@@ -222,7 +222,7 @@ it('fails the health command when laya-serve is unhealthy or unreachable', funct
 
 function prop(object $object, string $name): mixed
 {
-    return (fn () => $this->$name)->call($object);
+    return (fn () => $this->{$name})->call($object);
 }
 
 function layaHttp(): object
