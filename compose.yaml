@@ -17,6 +17,10 @@ services:
       LAYA_DEVICE: cpu
       LAYA_PRELOAD: "${LAYA_PRELOAD:-0}"
       LAYA_API_KEY: "${LAYA_API_KEY:-}"
+      # No value: passed on only when set, so laya-serve keeps its own defaults.
+      LAYA_MODELS:
+      LAYA_DEFAULT_MODEL:
+      LAYA_VEGA_DEFAULT:
       OMP_NUM_THREADS: "${OMP_NUM_THREADS:-4}"
     volumes:
       - model-cache:/home/laya/.cache/huggingface
