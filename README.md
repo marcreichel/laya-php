@@ -38,7 +38,7 @@ composer require marcreichel/laya-php
 
 PHP 8.4+. You also need a PSR-18 HTTP client (Guzzle, Symfony HttpClient, …). The SDK finds the installed one automatically.
 
-To run `laya-serve` locally, use the `compose.yaml` in this repository (it pins upstream Laya to v0.4.35, commit [`b1d6569`](https://github.com/NandhaKishorM/laya/commit/b1d656952f0f9581ea691a70cb6f38abf3eb13a9)) or follow [Laya's Docker guide](https://github.com/NandhaKishorM/laya/blob/main/docs/docker.md):
+To run `laya-serve` locally, use the `compose.yaml` in this repository (it pins upstream Laya to v0.7.1, commit [`ea0e4d3`](https://github.com/NandhaKishorM/laya/commit/ea0e4d3c9a319372534542f9f66cae4b3a1a23c9)) or follow [Laya's Docker guide](https://github.com/NandhaKishorM/laya/blob/main/docs/docker.md):
 
 ```bash
 docker compose up -d --wait   # http://localhost:8000
@@ -238,6 +238,8 @@ use MarcReichel\Laya\Model;
 
 $laya->predict($text, $questions, model: Model::Multilingual);
 ```
+
+Since Laya 0.6.0, questions that match one of three workflows upstream ships fitted heads for (`tool-calling`, `model-routing` and `ai-ops-triage`) go to a third checkpoint, `vega`, in single requests and batches. Only the wording decides: the type, instructions and options have to be upstream's, apart from letter case, spacing and option order. States over about 8,192 tokens go there too, but not in a batch. `routedModel` is then `'vega'`. It reads the whole state, so `maxLen` and `headMaxLen` don't apply, and it is slower on a CPU. The first such request downloads its weights and can outlast your HTTP client's timeout; set `LAYA_PRELOAD=1` and `LAYA_MODELS=english,multilingual,vega` to load it at startup. Start laya-serve with `LAYA_VEGA_DEFAULT=0` to keep those workflows on the other checkpoints, or `LAYA_VEGA_DEFAULT=1` to send all text to `vega`. Pinning a `model:` always wins.
 
 To see which checkpoint the router would pick without paying for inference, ask `route()` (laya-serve >= 0.4.19). Pass the questions too: the router sends questions that match the typed-decisions workflow to that checkpoint.
 

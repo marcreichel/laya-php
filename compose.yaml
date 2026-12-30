@@ -9,7 +9,7 @@
 services:
   laya-serve:
     build:
-      context: https://github.com/NandhaKishorM/laya.git#b1d656952f0f9581ea691a70cb6f38abf3eb13a9
+      context: https://github.com/NandhaKishorM/laya.git#ea0e4d3c9a319372534542f9f66cae4b3a1a23c9
     command: ["laya-serve"]
     ports:
       - "127.0.0.1:${LAYA_PORT:-8000}:8000"
@@ -17,6 +17,10 @@ services:
       LAYA_DEVICE: cpu
       LAYA_PRELOAD: "${LAYA_PRELOAD:-0}"
       LAYA_API_KEY: "${LAYA_API_KEY:-}"
+      # No value: passed on only when set, so laya-serve keeps its own defaults.
+      LAYA_MODELS:
+      LAYA_DEFAULT_MODEL:
+      LAYA_VEGA_DEFAULT:
       OMP_NUM_THREADS: "${OMP_NUM_THREADS:-4}"
     volumes:
       - model-cache:/home/laya/.cache/huggingface
